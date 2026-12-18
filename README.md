@@ -9,7 +9,7 @@ I am blogging about my work on this app here: [https://edbrown23.github.io/blog/
 
 ## Development setup
 
-Barkeep uses Ruby 3.2.2, Node.js 24 LTS, and PostgreSQL 14 with the pgvector extension.
+Barkeep uses Ruby 3.3.14, Node.js 24 LTS, and PostgreSQL 14 with the pgvector extension.
 Volta reads the Node version from `package.json`. Copy the sample database settings,
 adjust them for your local PostgreSQL user, and install the dependencies:
 
@@ -52,6 +52,18 @@ Build the browser assets with:
 npm run build
 npm run build:css
 ```
+
+## Ruby security updates
+
+Ruby 3.3.14 fixes Ruby2Shell (CVE-2026-132825 / GHSA-34m4-m9fh-gqp5).
+Ruby 3.2 is end of life and does not receive this fix. See the
+[Ruby security advisory](https://www.ruby-lang.org/en/news/2026/11/18/multiple-vulnerabilities-in-regexp-and-string/).
+
+Install Ruby 3.3.14 locally and run `bundle install` after updating. CI reads
+`.ruby-version`; keep it in sync with `Gemfile`, `Gemfile.lock`, and the Dockerfile.
+Rebuild and redeploy the application image, and restart all running Ruby processes
+to apply the fix in production. Confirm `ruby -v` reports 3.3.14 in the deployed
+container. Any `RUBY_VERSION` build override must also use a patched release.
 
 ## Browser regression tests
 
