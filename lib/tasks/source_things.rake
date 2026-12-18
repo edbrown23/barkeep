@@ -1,11 +1,11 @@
 require 'csv'
-require 'hpricot'
+require 'nokogiri'
 require 'open-uri'
 
 class Page
   def raw_parse
     @raw_parse ||= fetch do |f|
-      Hpricot(f)
+      Nokogiri::HTML4(f)
     end
   end
 
@@ -25,7 +25,7 @@ end
 class IndexPage < Page
   def cocktails
     @cocktails ||= begin
-      a_records = raw_parse.search('a')
+      a_records = raw_parse.search('a').to_a
 
       a_records.filter! { |l| !l['href'].starts_with?('/ingredients/') }
       a_records.filter! { |l| l['href'].include?('cocktail-recipe') }
@@ -58,7 +58,7 @@ class CocktailPage < Page
 
   def ingredients
     @ingredients ||= begin
-      ingredients_list = raw_parse.search("div.recipe__recipe").search('li')
+      ingredients_list = raw_parse.search("div.recipe__recipe").search('li').to_a
 
       ingredients_list.filter! { |ingredient| ingredient.search('.amount').present? }
 

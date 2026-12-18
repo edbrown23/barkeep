@@ -86,8 +86,8 @@ GEM
       securerandom (>= 0.3)
       tzinfo (~> 2.0, >= 2.0.5)
       uri (>= 0.13.1)
-    addressable (2.8.1)
-      public_suffix (>= 2.0.2, < 6.0)
+    addressable (2.10.0)
+      public_suffix (>= 2.0.2, < 8.0)
     administrate (0.18.0)
       actionpack (>= 5.0)
       actionview (>= 5.0)
@@ -108,11 +108,11 @@ GEM
       msgpack (~> 1.2)
     builder (3.3.0)
     byebug (11.1.3)
-    capybara (3.38.0)
+    capybara (3.40.0)
       addressable
       matrix
       mini_mime (>= 0.1.3)
-      nokogiri (~> 1.8)
+      nokogiri (~> 1.11)
       rack (>= 1.6.0)
       rack-test (>= 0.6.3)
       regexp_parser (>= 1.5, < 3.0)
@@ -148,7 +148,6 @@ GEM
     ffi (1.15.5)
     globalid (1.4.0)
       activesupport (>= 6.1)
-    hpricot (0.8.6)
     i18n (1.15.2)
       concurrent-ruby (~> 1.0)
     io-console (0.9.2)
@@ -197,7 +196,7 @@ GEM
       net-pop
       net-smtp
     marcel (1.2.1)
-    matrix (0.4.2)
+    matrix (0.4.3)
     measured (2.8.2)
       activesupport (>= 5.2)
     method_source (1.1.0)
@@ -218,11 +217,11 @@ GEM
     net-smtp (0.5.1)
       net-protocol
     nio4r (2.7.5)
-    nokogiri (1.19.4-arm64-darwin)
+    nokogiri (1.19.7-arm64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.4-x86_64-darwin)
+    nokogiri (1.19.7-x86_64-darwin)
       racc (~> 1.4)
-    nokogiri (1.19.4-x86_64-linux-gnu)
+    nokogiri (1.19.7-x86_64-linux-gnu)
       racc (~> 1.4)
     orm_adapter (0.5.0)
     pg (1.4.6)
@@ -239,17 +238,17 @@ GEM
     pry-byebug (3.10.1)
       byebug (~> 11.0)
       pry (>= 0.13, < 0.15)
-    public_suffix (5.0.1)
+    public_suffix (7.1.0)
     puma (7.2.1)
       nio4r (~> 2.0)
     racc (1.8.1)
-    rack (3.2.7)
+    rack (3.2.9)
     rack-mini-profiler (2.3.4)
       rack (>= 1.2.0)
     rack-session (2.1.2)
       base64 (>= 0.1.0)
       rack (>= 3.0.0)
-    rack-test (2.2.0)
+    rack-test (2.3.0)
       rack (>= 1.3)
     rackup (2.3.1)
       rack (>= 3)
@@ -297,14 +296,13 @@ GEM
       rbs (>= 4.0.0)
       tsort
     redis (4.8.1)
-    regexp_parser (2.7.0)
+    regexp_parser (2.13.4)
     reline (0.7.0)
       io-console (~> 0.5)
     responders (3.2.0)
       actionpack (>= 7.0)
       railties (>= 7.0)
     retriable (3.1.2)
-    rexml (3.2.5)
     rspec-core (3.13.6)
       rspec-support (~> 3.13.0)
     rspec-expectations (3.13.5)
@@ -322,7 +320,7 @@ GEM
       rspec-mocks (~> 3.13)
       rspec-support (~> 3.13)
     rspec-support (3.13.7)
-    rubyzip (2.3.2)
+    rubyzip (3.7.1)
     sassc (2.4.0)
       ffi (~> 1.9)
     sassc-rails (2.1.2)
@@ -333,9 +331,10 @@ GEM
       tilt
     securerandom (0.4.1)
     selectize-rails (0.12.6)
-    selenium-webdriver (4.8.1)
-      rexml (~> 3.2, >= 3.2.5)
-      rubyzip (>= 1.2.2, < 3.0)
+    selenium-webdriver (4.55.0)
+      base64 (~> 0.2)
+      logger (~> 1.4)
+      rubyzip (>= 1.2.2, < 4.0)
       websocket (~> 1.0)
     sentry-rails (5.22.0)
       railties (>= 5.0)
@@ -373,11 +372,7 @@ GEM
       activemodel (>= 6.0.0)
       bindex (>= 0.4.0)
       railties (>= 6.0.0)
-    webdrivers (5.2.0)
-      nokogiri (~> 1.6)
-      rubyzip (>= 1.3.0)
-      selenium-webdriver (~> 4.0)
-    websocket (1.2.9)
+    websocket (1.2.11)
     websocket-driver (0.8.2)
       base64
       websocket-extensions (>= 0.1.0)
@@ -389,6 +384,7 @@ GEM
 PLATFORMS
   arm64-darwin-21
   arm64-darwin-22
+  arm64-darwin-27
   x86_64-darwin-19
   x86_64-darwin-21
   x86_64-linux
@@ -404,7 +400,6 @@ DEPENDENCIES
   dockerfile-rails (~> 1.4)
   dotenv-rails
   factory_bot_rails
-  hpricot
   jbuilder (~> 2.7)
   jsbundling-rails
   jsonb_accessor
@@ -412,6 +407,7 @@ DEPENDENCIES
   listen (~> 3.3)
   measured-rails!
   neighbor
+  nokogiri
   pg
   pg_search
   pry
@@ -432,10 +428,9 @@ DEPENDENCIES
   turbo-rails (~> 2.0.23)
   tzinfo-data
   web-console (>= 4.1.0)
-  webdrivers
 
 RUBY VERSION
-   ruby 3.2.2p53
+   ruby 3.3.14p208
 
 BUNDLED WITH
    2.2.7
