@@ -44,11 +44,31 @@
     <div data-controller="cocktail-scale">
       <div class="row mb-3">
         <div class="col-sm-3">
+          <%= label_tag :cocktail_scale_mode, 'Scale by', class: 'form-label' %>
+          <%= select_tag :cocktail_scale_mode, options_for_select([['Servings', 'servings'], ['Container size', 'size']]), class: 'form-select',
+                         data: { 'cocktail-scale-target': 'mode', action: 'change->cocktail-scale#scale' } %>
+        </div>
+        <div class="col-sm-3" data-cocktail-scale-target="servingsFields">
           <%= label_tag :cocktail_servings, 'Servings', class: 'form-label' %>
           <%= select_tag :cocktail_servings, options_for_select(1..12, 1), class: 'form-select',
                          data: { 'cocktail-scale-target': 'servings', action: 'change->cocktail-scale#scale' } %>
         </div>
+        <div class="col-sm-4" data-cocktail-scale-target="sizeFields" hidden>
+          <%= label_tag :cocktail_batch_size, 'Container size', class: 'form-label' %>
+          <div class="input-group">
+            <%= number_field_tag :cocktail_batch_size, 750, min: 0, step: 'any', class: 'form-control',
+                                 data: { 'cocktail-scale-target': 'size', action: 'input->cocktail-scale#scale' } %>
+            <%= select_tag :cocktail_batch_unit, options_for_select(%w[ml l oz], 'ml'), class: 'form-select', 'aria-label': 'Container size unit',
+                           data: { 'cocktail-scale-target': 'sizeUnit', action: 'change->cocktail-scale#scale' } %>
+          </div>
+        </div>
+        <div class="col-sm-3" data-cocktail-scale-target="sizeFields" hidden>
+          <%= label_tag :cocktail_batch_water, 'Water (% of container)', class: 'form-label' %>
+          <%= number_field_tag :cocktail_batch_water, 10, min: 0, max: 99, step: 'any', class: 'form-control',
+                               data: { 'cocktail-scale-target': 'water', action: 'input->cocktail-scale#scale' } %>
+        </div>
       </div>
+      <p class="text-muted" data-cocktail-scale-target="summary" aria-live="polite" hidden></p>
       <%= turbo_frame_tag(@cocktail) do %>
         <%= render 'shared/full_ingredients_table', cocktail: @cocktail %>
       <% end %>

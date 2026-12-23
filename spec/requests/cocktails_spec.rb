@@ -34,6 +34,8 @@ RSpec.describe 'Cocktails', type: :request do
         'data-cocktail-scale-base-amount="0.5"'
       )
       expect(response.body.scan('data-cocktail-scale-target="amount"').count).to eq(2)
+      # US ounces, not the imperial ounces Measured uses for 'oz'
+      expect(response.body).to include('data-cocktail-scale-base-ml="29.5735"', 'data-cocktail-scale-base-ml="14.7868"')
     end
   end
 end

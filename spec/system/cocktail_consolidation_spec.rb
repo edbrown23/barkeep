@@ -44,7 +44,10 @@ RSpec.describe 'Unified cocktail pages', type: :system do
     expect(page).to have_link('Sign Out')
   end
 
-  it 'browses and scales a shared recipe as a guest, including mobile filters' do
+  it 'browses and scales a shared recipe by servings and container size as a guest, including mobile filters' do
+    create(:reagent_amount, recipe: cocktail, tags: ['vermouth'], amount: 15, unit: 'ml')
+    create(:reagent_amount, recipe: cocktail, tags: ['bitters'], amount: 2, unit: 'dash')
+    create(:reagent_amount, recipe: cocktail, tags: ['lemon_twist'], amount: 1, unit: 'unknown')
     visit cocktails_path
     expect(page).to have_link('Browser Martini', href: cocktail_path(cocktail))
     expect(page).not_to have_select('Recipes')
@@ -53,6 +56,39 @@ RSpec.describe 'Unified cocktail pages', type: :system do
     expect(page).to have_css('[data-cocktail-scale-target="amount"]', text: '3 oz')
     expect(page).not_to have_link('Edit')
     page.save_screenshot(Rails.root.join('tmp', 'cocktail-guest.png'))
+
+    amounts = -> { all('[data-cocktail-scale-target="amount"]').map(&:text) }
+    expect(page).not_to have_field('Container size')
+
+    select 'Container size', from: 'Scale by'
+    expect(page).to have_field('Container size', with: '750')
+    expect(page).not_to have_select('Servings')
+    expect(page).to have_field('Water (% of container)', with: '10')
+    # One serving is 29.57 + 15 + 4.93 = 49.50 ml, and 10% water leaves 675 ml, so about 13.64 servings.
+    expect(page).to have_content('Makes about 13.6 servings. Add 2.54 oz (75 ml) water')
+    expect(page).to have_content("don't count toward the container size")
+    expect(amounts.call).to contain_exactly('13.64 oz (403.3 ml)', '204.54 ml', '27.27 dash (67.2 ml)', '13.64 unknown')
+    page.save_screenshot(Rails.root.join('tmp', 'cocktail-container-size.png'))
+
+    fill_in 'Container size', with: '1.5'
+    select 'l', from: 'cocktail_batch_unit'
+    expect(page).to have_content('Makes about 27.3 servings. Add 5.07 oz (150 ml) water')
+
+    fill_in 'Water (% of container)', with: '100'
+    expect(page).to have_content('Enter a water percentage from 0 to 99')
+    fill_in 'Water (% of container)', with: '0'
+    expect(page).to have_content('Makes about 30.3 servings. Fills the container with no added water.')
+
+    fill_in 'Container size', with: '', fill_options: { clear: :backspace }
+    expect(page).to have_content('Enter a container size')
+    expect(amounts.call).to include('1 oz', '15 ml')
+
+    select 'Servings', from: 'Scale by'
+    select '3', from: 'Servings'
+    expect(amounts.call).to contain_exactly('3 oz', '45 ml', '6 dash', '3 unknown')
+    expect(page).not_to have_content('Enter a container size')
+    expect(page).not_to have_field('Water (% of container)')
+
     page.current_window.resize_to(390, 844)
     visit cocktails_path
     click_button 'Filters', exact: true
