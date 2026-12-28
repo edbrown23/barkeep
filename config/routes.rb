@@ -13,6 +13,11 @@ Rails.application.routes.draw do
   end
   devise_for :users
   root to: 'home#index'
+
+  # Installable app support; templates live in app/views/pwa
+  get 'manifest', to: 'rails/pwa#manifest', as: :pwa_manifest
+  get 'service-worker', to: 'rails/pwa#service_worker', as: :pwa_service_worker
+
   resources :recipes
   resources :reagents do
     post :refill

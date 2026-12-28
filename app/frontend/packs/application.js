@@ -23,3 +23,9 @@ import '../js/select2_files.js'
 // My shared js library functions
 import * as lib from '../js/lib/shared.js'
 window.lib = lib
+
+if ("serviceWorker" in navigator) {
+  navigator.serviceWorker.register("/service-worker.js").catch((error) => {
+    console.warn("Service worker registration failed", error);
+  });
+}

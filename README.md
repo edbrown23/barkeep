@@ -3,7 +3,8 @@
 `barkeep` is a home bartending application that tracks your liquor cabinet and recommends
 cocktail recipes for you.
 
-You can view the running application at [barkeep.website](https://barkeep.website).
+The application runs on a home lab at [barkeep.lab.edbrown23.com](https://barkeep.lab.edbrown23.com),
+which resolves to a private address and is only reachable from that network.
 
 I am blogging about my work on this app here: [https://edbrown23.github.io/blog/](https://edbrown23.github.io/blog/)
 

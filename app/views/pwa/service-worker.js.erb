@@ -1,0 +1,36 @@
+// Shows /offline.html when a page can't be reached. Pages themselves are never
+// cached: they contain account data and CSRF tokens.
+const OFFLINE_URL = "/offline.html";
+// The digest changes this file whenever the offline page does, so browsers pick up the new copy.
+const CACHE = "barkeep-offline-<%= Digest::SHA256.file(Rails.public_path.join('offline.html')).hexdigest.first(12) %>";
+
+self.addEventListener("install", (event) => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    await cache.add(new Request(OFFLINE_URL, { cache: "reload" }));
+    await self.skipWaiting();
+  })());
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil((async () => {
+    const names = await caches.keys();
+    await Promise.all(names.filter((name) => name !== CACHE).map((name) => caches.delete(name)));
+    // Let the page request start before this worker has finished booting.
+    await self.registration.navigationPreload?.enable();
+    await self.clients.claim();
+  })());
+});
+
+self.addEventListener("fetch", (event) => {
+  // Turbo visits that fail offline fall back to a full navigation, so they end up here too.
+  if (event.request.mode !== "navigate" || event.request.method !== "GET") return;
+
+  event.respondWith((async () => {
+    try {
+      return (await event.preloadResponse) || (await fetch(event.request));
+    } catch (error) {
+      return (await caches.match(OFFLINE_URL)) || Response.error();
+    }
+  })());
+});

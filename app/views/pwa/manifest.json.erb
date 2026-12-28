@@ -1,0 +1,23 @@
+{
+  "id": "/",
+  "name": "Barkeep",
+  "short_name": "Barkeep",
+  "description": "Track your liquor cabinet and find cocktails you can make with it.",
+  "lang": "en",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "theme_color": "#234d3c",
+  "background_color": "#f6f3ec",
+  "categories": ["food", "lifestyle"],
+  "icons": [
+    { "src": "/icon-192.png", "type": "image/png", "sizes": "192x192", "purpose": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "any" },
+    { "src": "/icon-512.png", "type": "image/png", "sizes": "512x512", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Make a Drink", "url": "<%= main_app.drink_builder_path %>", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Cocktails", "url": "<%= main_app.cocktails_path %>", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] },
+    { "name": "Shopping", "url": "<%= main_app.shopping_index_path %>", "icons": [{ "src": "/icon-192.png", "sizes": "192x192" }] }
+  ]
+}
