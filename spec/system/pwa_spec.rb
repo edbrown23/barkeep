@@ -5,7 +5,11 @@ RSpec.describe 'Installable app', type: :system do
 
   let(:browser) { page.driver.browser }
 
-  after { browser.delete_network_conditions }
+  after do
+    browser.delete_network_conditions
+    # Going offline logs failed fetches. The browser is shared, so discard them before other specs check its console.
+    browser.logs.get(:browser)
+  end
 
   def wait_for_service_worker
     browser.execute_async_script(<<~JS)
