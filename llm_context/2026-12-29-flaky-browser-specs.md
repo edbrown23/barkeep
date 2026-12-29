@@ -36,3 +36,12 @@ Neither suspect clearly explains the line 136 failures yet. They may have a diff
 ## Done when
 
 The cause is demonstrated by turning the failure on and off, the repeated runs are clean, and CI passes on `master`.
+
+## Findings
+
+Neither original suspect was the cause. There were two separate problems, both limited to the specs:
+
+- **Lost clicks (line 136):** the specs log in with `password123`, a known-breached password. Chrome's leak warning opened over the page and swallowed the next click. Locally this hit the third repetition in every browser session, including with the service worker and prefetching disabled. It stopped when only `profile.password_manager_leak_detection` was turned off.
+- **`Failed to fetch` (line 35):** the offline example in `spec/system/pwa_spec.rb` logs a failed fetch on purpose. The specs share a browser, so the next cocktail example read that error from the console. It failed when the PWA specs ran first and passed when they ran second.
+
+The fixes turn off leak detection in the test browser and clear the console log after the PWA specs. The console check in the cocktail specs is unchanged.
