@@ -2,19 +2,20 @@
 
 ## Problem
 
-CI has failed on two consecutive `master` pushes, which blocks publishing and deployment. Each run had one failure, in a different example in `spec/system/cocktail_consolidation_spec.rb`:
+CI has failed three times in a row across two `master` pushes, which blocks publishing and deployment. Each attempt had one failure, all in `spec/system/cocktail_consolidation_spec.rb`:
 
 - [Run 52500841917](https://github.com/edbrown23/barkeep/actions/runs/52500841917), seed 14119, line 136: after clicking "Proposed cocktail", the page still showed the "Cocktails" heading.
 - [Run 52501517196](https://github.com/edbrown23/barkeep/actions/runs/52501517196) (first attempt), seed 17881, line 35: the after hook found an uncaught `TypeError: Failed to fetch` in the browser console, from Turbo's `fetchWithTurboHeaders`.
+- Same run, second attempt, seed 18351, line 136 again: after clicking "Publish shared recipe", the "Published shared recipe." message never appeared.
 
-Neither commit plausibly caused this: one adds a navbar class, the other edits `AGENTS.md`. The preceding run passed on the same runner image.
+In both line 136 failures, a click on the cocktails page didn't produce the expected page. Neither commit plausibly caused this: one adds a navbar class, the other edits `AGENTS.md`. The preceding run passed on the same runner image.
 
 ## Suspects (neither confirmed)
 
 1. **Service worker, added in `ee5215b`.** It registers on every page, including in unrelated specs, and `clients.claim()` takes over the open page mid-test. The timing fits, but its fetch handler ignores Turbo's own fetches, so it doesn't directly explain the second error.
 2. **Turbo link prefetching.** Turbo fetches a link when the pointer rests on it. A full page load can cut that fetch off, and Turbo rethrows anything but an `AbortError`. This fits the second error, but it predates `ee5215b`.
 
-The two failures may have different causes.
+Neither suspect clearly explains the line 136 failures yet. They may have a different cause from the console error, such as a click landing while Turbo is still replacing the page.
 
 ## Steps
 
